@@ -13,3 +13,37 @@ The objectives of this game are:
 2. To provide scenario analysis for section controllers, so that they can analyse the impact of new trains on their section, and if required, recommend changes in timings, stoppages, etc.,
 3. Point 2 holds for rail enthusiasts too, and
 4. To analyse past ‘mistakes’ if necessary. That is, if a section controller handled a train in a particular situation in a particular manner, but later on realizes/feels that it could have been handled in a different manner so that the trains are on time, then he can use this game for verifying his intuition.
+
+# Scores
+All players need to have a username, so that scores can be matched against players.
+
+_Scores?_ Oh yes, scores. The user shall be given 100 points when he first creates his username. The score will decrease/increase depending upon whether the train arrives late/early.
+
+## When does the score decrease?
+The following actions decrease his score.
+
+### Train with its destination outside the section
+1. A train has its origin on the section. It leaves the origin early/on-time but leaves the section late.
+2. Having entered the section early/on-time, a train leaves the section late.
+3. Having entered the section late, a train is further delayed in the section and leaves the section much later than it should have.
+
+### Train with its destination in the section
+1. A train has its origin and destination on the section. It leaves the origin station early/on-time but reaches its destination station late.
+2. Having entered the section early/on-time, a train reaches its destination late.
+3. Having entered the section late, a train is further delayed in the section and reaches its destination much later than it should have.
+> Note that the user is not penalized for the train entering the section late. The user is only penalized for making the train more late. This also means that if the train leaves the section with the same time lag as it had when entering the section, then the user is not penalized at all. In such a case, the train is considered ‘on-time’.
+
+## When does the score increase?
+The following actions increase his score.
+
+### Train with its destination outside the section
+1. A train has its origin on the section. It leaves the origin on-time/late but leaves the section early/on-time.
+2. Having entered the section late, a train leaves the section early/on-time.
+3. Having entered the section early/on-time, a train is able to further decrease its time lag in the section and leaves the section much earlier than it should have.
+
+### Train with its destination in the section
+1. A train has its origin and destination on the section. It leaves the origin station on-time/late and reaches its destination station early/on-time.
+2. Having entered the section late, a train reaches its destination early/on-time.
+3. Having entered the section late, a train gains time in the section and reaches its destination much earlier than it would have.
+
+The points decreased/increased are proportionate to the number of minutes the train was made late/early. For every minute that the train was made late, 10 points are to be deducted. For every minute that the train was made early, 10 points are to be added.
