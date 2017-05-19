@@ -47,3 +47,54 @@ The following actions increase his score.
 3. Having entered the section late, a train gains time in the section and reaches its destination much earlier than it would have.
 
 The points decreased/increased are proportionate to the number of minutes the train was made late/early. For every minute that the train was made late, 10 points are to be deducted. For every minute that the train was made early, 10 points are to be added.
+
+# Game play
+As soon as the user logs in, he can go to two areas: game area, or administration area. The game area is where the game is played, the administration area is where the administrative aspects of the game are handled.
+
+A description of each section is given below:
+
+## Game area
+The game area is where the user can play the game. This screen appears after the user select his username.
+
+1. A section has a set of stations. Some stations are major stations, while some are minor.
+2. For now, the game will only deal with single-line sections. Single-line sections are those where there is only one railway track, and that track is used for trains in both directions. Multiple-line sections will come in future versions.
+3. The game area will have a horizontal line that represents the single-line section. There will be various vertical lines of a small size drawn on this horizontal line. These are the stations on the section. The home station will be the leftmost station, while other stations will be drawn starting from the home station towards the right. The rightmost station will be the final station of the section.
+    1. The stations will be drawn on the section proportional to the real-life distances from the home station.
+    2. The stations at the end of each section are called “section entry stations”.
+4. Each section has a “home” station which is where the section controller sits. The section starts from the home station and continues until it reaches another station where another section controller sits.
+5. Each section controller has under his control, only that portion of the route that starts from his home station to just before the next home station, but not the next home station. This has two implications;
+    1. The section controller can control his home station, all stations on the section but not the next home station, and all tracks in his home station, as well as at each station on the section, but not the tracks at the next home station.
+    2. When a section controller wants to send a train into the portion of the track that is controlled by another section controller, the first section controller must confirm with the other section controller before doing so. This is because the first section controller does not have the next station under his control (it is in the control of the second section controller) & in a single-line section, the next signal that the train will face is only at a station, and planning must be done for that train at that station to ensure a safe route is available.
+6. Stations are those places where there are multiple tracks. Each station has a set of tracks, some of which may have platforms. Usually major stations are those where all tracks have platforms, while minor stations are those where only a few tracks have platforms and other tracks don’t.
+    1. In a single-line section, the only way to make trains in opposite directions cross each other safely is by performing the crossing at a station, where there are multiple tracks.
+    2. In minor stations, it is preferable to use those tracks without platforms to route trains that don’t stop at the station. This isn’t a compulsion, but a best practice. The game will not remove points if the user doesn’t follow this.
+7. Each station has 1 point at either end which sets the track that a train will take when it enters the station, & when it exits the station.
+8. The user can change the points at stations so that trains can be routed through.
+9. There is a signal at each end of the station, for each track through the station. The two signals on a track face each other from either end. Thus, for a train entering a station, only those signals on the same track but on the other end of the station are useful. If a train is moving through the station to another station, then the user must set the aspect for the correct signal.
+    1. In a single-line section, only stations have signals. This means a green aspect given at a station indicates that the train can move from the current station to the next station without any risk to it.
+10. The user can set the signal aspect so that a train can stop/move through the station.
+    1. Note that if a train is scheduled to stop, the controller can still give a green aspect. The train will stop for the required duration and then move on.
+11. The signal aspects at each station are: Red, Amber & Green.
+12. Every section has a Maximum Permissible Speed (MPS) which is the maximum speed any train can travel on the section. No train shall exceed this speed even if it’s late.
+13. Trains run on the section. Some trains may be non-stop in the section, while some trains may have scheduled stops at various stations in the section.
+14. All trains will have a section entry time & a section exit time. This will help in determining when non-stop trains that travel trough the section must appear in the game. This will also help in determining when trains with a scheduled timetable, but without a scheduled stop at the first station on the section must appear in the game.
+15. A train will always aim to be on-time at its next stop. Thus, the following scenarios apply:
+    1. A train will move from the current stop to the next stop only at a speed that will ensure it reaches the next stop at the scheduled arrival time. This means if a train has its route clear till the next stop, it will not try to move fast & reach early.
+    2. If a train is late while starting from its current stop, it will still aim to reach its next stop on-time. This means that it will move at a higher speed through the section than it would have if it had started on-time from its current stop. However, the train’s speed shall never exceed MPS.
+    3. If a train is on-time while starting from its current stop, but it has to make a few unscheduled stops before its next stop, then while starting from the unscheduled stop, it shall move at a speed that will ensure it reaches its next stop on-time. However, the train’s speed shall never exceed MPS.
+16. Note that the point above refers to trains with scheduled stops on the section. For trains that do not stop anywhere on the section, the rules in the point above read as follows:
+    1. A train will move through the section only at a speed that will ensure it exits the section at the scheduled time. This means if a train has its route clear through the section, it will not try to move fast & reach early.
+    2. If a train enters the section on-time, but had an unscheduled stop on the section, it will still aim to exit the section on-time. This means that it will move at a higher speed through the section than it would have if it did not have an unscheduled stop. However, the train’s speed shall never exceed MPS.
+    3. If a train enters the section late, it will still aim to exit the section on-time. This means that it will move at a higher speed through the section than it would have if it did not have an unscheduled stop. However, the train’s speed shall never exceed MPS. This also applies if the train enters the section late & had unscheduled stops on the section.
+17. Now that we understand the concept of MPS and train speeds, here are the meanings of each aspect:
+    1. Red: The train shall come to a complete stop just before the signal.
+    2. Green: The train can travel at any speed as long as it does not exceed MPS.
+    3. Amber: The train can travel at a speed that does not exceed half of the MPS.
+    4. All of the above rules apply whether a train is early/on-time/late. There are no exceptions.
+18. When a train has an unscheduled stop at a station, it can stop on any track in the station.
+19. When a train has a scheduled stop at a station, it must stop only on tracks with platforms. Stopping on a non-platform track will reduce the user’s score by 10 points. This is to ensure passengers aren’t inconvenienced.
+20. A train can depart from the scheduled stop only at the scheduled departure time. Thus, if a train is early, it should wait until the scheduled departure time to depart. This is because passengers plan their arrival at the station based on the scheduled departure time.
+21. A train must stop for the duration of the scheduled stop. The “duration” is defined as the time difference between the scheduled departure & arrival times for the train at that station. This has two scenarios:
+    1. If a train arrives late, but before the scheduled departure, it must stay for the duration even if that means it will stay beyond the scheduled departure time. This is to avoid inconvenience to passengers in situations where a train arrives 1 minute before its scheduled departure time.
+    2. If a train arrives beyond its scheduled departure time, then it must wait at the station for the scheduled duration.
+22. Thus, from all the above scenarios, it’s hopefully clear that a late train can cover up its lag only in the area of the section in between scheduled stops. The more a train lags, the more it will find it difficult to cover up the lag, especially in the face of trains going in opposite directions or having more stops. Efficient handling of conflicting trains in these areas is the only way to ensure a good score.
