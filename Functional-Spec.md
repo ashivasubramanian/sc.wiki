@@ -98,3 +98,33 @@ The game area is where the user can play the game. This screen appears after the
     1. If a train arrives late, but before the scheduled departure, it must stay for the duration even if that means it will stay beyond the scheduled departure time. This is to avoid inconvenience to passengers in situations where a train arrives 1 minute before its scheduled departure time.
     2. If a train arrives beyond its scheduled departure time, then it must wait at the station for the scheduled duration.
 22. Thus, from all the above scenarios, it’s hopefully clear that a late train can cover up its lag only in the area of the section in between scheduled stops. The more a train lags, the more it will find it difficult to cover up the lag, especially in the face of trains going in opposite directions or having more stops. Efficient handling of conflicting trains in these areas is the only way to ensure a good score.
+
+## Administration area
+In the administration area, the user can do administrative tasks. These are:
+
+1. The user can add new trains,
+    1. This means both passenger and goods trains. So there should be a provision, like a checkbox, for saying whether the train is a passenger or goods train. If a passenger train, get the stoppages. If not, just get the origin and destination and get the timings at the starting and end stations of the section.
+2. The user can delete existing trains,
+3. The user can add stoppages to trains,
+4. The user can delete stoppages from trains,
+5. The user can change the time a train arrives at a station,
+6. The user can change the time a train leaves a station,
+7. The user can change the MPS of the section,
+8. The user can add new tracks
+    1. to a station,
+    2. as a new route
+        1. The user can create the new route by holding the mouse down and dragging the mouse to create the new route.
+        2. This is very complex; let us not have this in the first version.
+9. The user can remove tracks from a station,
+10. The user can remove a route entirely,
+11. The user can add a platform to a track without one,
+12. The user can remove the platform for a track, thus making it platform-less,
+13. The user can add points to the tracks at a station.
+14. The user can remove points to the tracks at a station,
+15. The user can add signal posts to the tracks at a station,
+    1. Because this is a single line section, all signals can be found only at stations, not in between them.
+16. The user can remove signal posts from the tracks at a station,
+    1. This is not safe. How about a warning message here?
+17. The user can add a station,
+18. By corollary, the user can delete an entire station,
+    1. The information about this stopping is removed for all trains.
