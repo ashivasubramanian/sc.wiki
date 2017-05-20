@@ -128,3 +128,8 @@ In the administration area, the user can do administrative tasks. These are:
 17. The user can add a station,
 18. By corollary, the user can delete an entire station,
     1. The information about this stopping is removed for all trains.
+
+# Ease of installation
+The game should not demand that the user install a database to save train & section related information. The game should also not demand that the user install advanced graphics tools/libraries. It is preferable if the game can bundle all required libraries along with the download.
+
+However, the size of the download should not be too big. This is to avoid bundling a database or a JRE along with the download. The user should see only a small download, and should be able to start playing the game.
