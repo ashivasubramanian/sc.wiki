@@ -1,7 +1,18 @@
-The administration area changes must be stored somewhere, and for that, we need a storage mechanism. In order for the game to be widely usable with the least amount of installation required, we can use XML files (which are human-readable as well as computer-processable) which we bundle along with the game. This section describes what files will exist & how each file’s XML structure is.
+This document explains the technical aspects of how the game is structured & created.
+
+# Explanation of tech stack choice
+The game was written with a view to learn threading & concurrency aspects, as well as desktop programming in Java.
+Thus, the tech stack is limited to Java. Where possible, I use external libraries, but am on the look out for when the libraries become first class Java features, in which case I aim to use the Java features.
+
+# Ease of installation aspects
+Because one of the goals as per the Functional Spec is ease of installation & distribution, we run up against the problem of distribution & capturing the administration area changes.
+
+## Administration area changes
+In order for the game to be widely usable with the least amount of installation required, we can use XML files (which are human-readable as well as computer-processable) which we bundle along with the game. This section describes what files will exist & how each file’s XML structure is.
 
 All XML files are stored in the `data/` folder.
 
+### Section XML
 Each section is described using an XML file, whose structure is as follows:
 ```xml
     <section mps=”” home-station=””>
@@ -16,7 +27,7 @@ Each section is described using an XML file, whose structure is as follows:
 
 The `<section>` tag describes the entire section. The `mps` attribute is the maximum permissible speed of the section expressed in km/hr.
 
-For all the stations in a given section, the `<section>` tag contains multiple `<station>` tags, inside the `<stations>` tag. One of these stations must be the home station for the section, and that station’s code must be specified in the home-station attribute of the `<section>` tag.
+For all the stations in a given section, the `<section>` tag contains multiple `<station>` tags, inside the `<stations>` tag. One of these stations must be the home station for the section, and that station’s code must be specified in the `home-station` attribute of the `<section>` tag.
 
 Each `<station>` tag contains a `code` attribute (which is the station code), a `name` attribute (which is the name of the station), a `distance-from-home` attribute (which is the distance of that station from the home station of the section), a `no-of-tracks` attribute (which describes how many tracks exist at the station), & a `no-of-platforms` section (which describes how many platforms exist at the station).
 
@@ -24,11 +35,14 @@ The Section Controller game will understand that the section controller’s cont
 
 The name of each section XML file is the name of the first station followed by a hyphen followed by the name of the last station. Here, first station should not be the first `<station>` tag immediately below `<section>`, but the home station’s `<station>` tag. Similarly, the last station should not be the last station tag, but the station with the maximum `distance-from-home` value.
 
-Some constraints in the section file: 1) Because a section must contain atleast two stations, the `<section>` tag cannot be empty, nor can it contain only 1 `<station>` tag, 2) In a `<station>` tag, the `no-of-platforms` attribute value must be less than or equal to the `no-of-tracks` attribute value, 3) The `distance-from-home` attribute of the home station specified in the section tag must be zero.
+Some constraints in the section file:
+1. Because a section must contain atleast two stations, the `<section>` tag cannot be empty, nor can it contain only 1 `<station>` tag,
+1. In a `<station>` tag, the `no-of-platforms` attribute value must be less than or equal to the `no-of-tracks` attribute value,
+1. The `distance-from-home` attribute of the home station specified in the section tag must be zero.
 
 For all the trains that will pass through the given section, the `<section>` tag contains multiple `<train>` tags, inside the `<trains>` tag.
 
-Each `<train>` tag contains a `number` attribute (which is the train number), a `name` attribute (which is the name of the train), a `direction` attribute (which is the direction of travel of the train in the station – this is used to determine if a train is travelling towards the home station or away from the home station), a `day-of-arrival` attribute (which is the day of the week that the train enters the section), a `direction` attribute (which describes the direction of the train, either towards the home station or away from the home station), & `section-entry-time` & `section-leaving-time` attributes (which describe the time of day when the train enters/leaves the section).
+Each `<train>` tag contains a `number` attribute (which is the train number), a `name` attribute (which is the name of the train), a `direction` attribute (which is the direction of travel of the train in the station – this is used to determine if a train is travelling towards the home station or away from the home station), a `day-of-arrival` attribute (which is the day of the week that the train enters the section), & `section-entry-time` & `section-leaving-time` attributes (which describe the time of day when the train enters/leaves the section).
 
 The value of `day-of-arrival` attribute is “Daily” for Daily trains. For non-daily trains, the value must be “M” for Monday, “Tu” for Tuesday, “W” for Wednesday, “Th” for Thursday, “F” for Friday, “Sa” for Saturday, & “Su” for Sunday, if the trains enter the section on those days. Any other values are invalid. Combinations of these days can be specified using comma-separated values, eg: “M,F”. Such combinations cannot have “Daily” in them – if they do, it is an invalid value. Eg: “Daily,F” is invalid.
 
