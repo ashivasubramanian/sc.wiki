@@ -57,3 +57,15 @@ The value of the `direction` attribute can only be one of “TowardsHome” or �
 The `section-entry-time` & `section-leaving-time` may appear to be unnecessary, since each train will also have its own XML file that lists the stations it stops at on the section. However, they may be situations where a train travels through a section, but does not stop at any station on the section. In such cases, the only way to identify that such a train exists & is scheduled to travel through the section is through these attributes.
 
 One implication of having all trains on the section listed inside the `<trains>` tag for that `<section>` is that some trains which can potentially be in a section entry station may not be known purely from the data in the `<trains>` tag. Consider two sections, A-B & B-C. Here, A, B & C are major stations with several minor stations in between. If the user is playing on section B-C, and B has a train departing from it towards A, then the Section Controller game will never know about it, because A-B & B-C sections are separate XML files. This will also mean that the game is not “real” as in real-life. This implication can be left as-is for now. Future versions of the game will fix this.
+
+### Trains XML
+The `<trains>` tag in the section XML we saw before only lists those trains that pass through the section. However, not all trains stop at all stations within the section. Thus, we must also have an XML that lists which trains stop at what stations on the section.
+
+This XML is present in a separate file, whose name is the train number for that train. The XML structure is:
+```xml
+    <train number="" name="">
+        <stops>
+            <stop code=”” name=”” arrival-time="" departure-time=""/>
+        </stops>
+    </train>
+```
