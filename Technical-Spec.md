@@ -4,10 +4,16 @@ This document explains the technical aspects of how the game is structured & cre
 The game was written with a view to learn threading & concurrency aspects, as well as desktop programming in Java.
 Thus, the tech stack is limited to Java. Where possible, I use external libraries, but am on the look out for when the libraries become first class Java features, in which case I aim to use the Java features.
 
+## Why Swing? Why not JavaFX?
+Because when I started the project, Swing was the only one available. JavaFX is newer, but I haven't learnt it yet. Since this project is for me to learn, I'll switch to JavaFX when I learn it :)
+
 # Ease of installation aspects
 Because one of the goals as per the Functional Spec is ease of installation & distribution, we run up against the problem of distribution & capturing the administration area changes.
 
-## Administration area changes
+## Distribution challenges
+Currently, the thinking is to distribute the app as a JAR with manifest. Java Web Start is also preferred, but with confusion over JWS in JDK 10+, I will hold for now.
+
+## Administration area challenges
 In order for the game to be widely usable with the least amount of installation required, we can use XML files (which are human-readable as well as computer-processable) which we bundle along with the game. This section describes what files will exist & how each file’s XML structure is.
 
 All XML files are stored in the `data/` folder.
