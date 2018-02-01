@@ -69,3 +69,7 @@ This XML is present in a separate file, whose name is the train number for that 
         </stops>
     </train>
 ```
+
+The `<train>` tag has a `number` and a `name` attribute, which store the train's number & name respectively. Because a train can stop at multiple stations, each `<train>` tag also has a set of `<stop>` tags,  which decide which of the stations under the section the train stops at.
+
+Each `<stop>` tag has a `code` & `name` attribute, which specify the station code & name respectively. These must match the station information in the corresponding section file. The `<stop>` tag also has a `arrival-time` & `departure-time` attribute, which show the times the train arrives & departs in 24-hour format.
