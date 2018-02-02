@@ -75,3 +75,15 @@ The `<train>` tag has a `number` and a `name` attribute, which store the train's
 Each `<stop>` tag has a `code` & `name` attribute, which specify the station code & name respectively. These must match the station information in the corresponding section file. The `<stop>` tag also has a `arrival-time` & `departure-time` attribute, which show the times the train arrives & departs in 24-hour format.
 
 Note that this file will not be section-specific. It will contain all the stops for this train across all sections - even if those sections do not yet have their own XML. Thus, when the game loads, it can determine which trains are to be loaded from the section XML, and then query the train XML for the timings at each station on the section.
+
+### Users XML
+Because the game also needs to store usernames & their associated scores, we need another XML to capture this information. However, unlike the other XMLs which are distributed along with the app, this XML is created on the user's machine, preferably in the the user's home_folder/.section_controller. The game will use this XML to display the list of usernames when logging in, and to capture the user's score.
+
+The structure of the user XML is as follows;
+```xml
+<users>
+    <user name="" score=""/>
+</users>
+```
+
+The file starts with a `<users>` tag which contains multiple `<user>` tags. Each `<user>` tag represents a username. Each `<user>` tag has a `name` attribute which contains the username, and a `score` attribute which contains the user's score.
