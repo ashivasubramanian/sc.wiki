@@ -11,7 +11,7 @@ Because when I started the project, Swing was the only one available. JavaFX is 
 Because one of the goals as per the Functional Spec is ease of installation & distribution, we run up against the problem of distribution & capturing the administration area changes.
 
 ## Distribution challenges
-Currently, the thinking is to distribute the app as a JAR with manifest. Java Web Start is also preferred, but with confusion over JWS in JDK 10+, I will hold for now.
+Currently, the thinking is to distribute the app as a JAR with manifest. jlink as an option needs to be explored.
 
 ## Administration area challenges
 In order for the game to be widely usable with the least amount of installation required, we can use XML files (which are human-readable as well as computer-processable) which we bundle along with the game. This section describes what files will exist & how each file’s XML structure is.
