@@ -2,7 +2,7 @@ This document explains the technical aspects of how the game is structured & cre
 
 # Explanation of tech stack choice
 The game was written with a view to learn threading & concurrency aspects, as well as desktop programming in Java.
-Thus, the tech stack is limited to Java. Where possible, I use external libraries, but am on the look out for when the libraries become first class Java features, in which case I aim to use the Java features.
+Thus, the tech stack is limited to Java. Where possible, I use external libraries, but I also remain on the look out for when the libraries become first class Java features, in which case I aim to use the Java features.
 
 ## Why Swing? Why not JavaFX?
 Because when I started the project, Swing was the only one available. JavaFX is newer, but I haven't learnt it yet. Since this project is for me to learn, I'll switch to JavaFX when I learn it :)
@@ -59,7 +59,7 @@ The `section-entry-time` & `section-leaving-time` may appear to be unnecessary, 
 One implication of having all trains on the section listed inside the `<trains>` tag for that `<section>` is that some trains which can potentially be in a section entry station may not be known purely from the data in the `<trains>` tag. Consider two sections, A-B & B-C. Here, A, B & C are major stations with several minor stations in between. If the user is playing on section B-C, and B has a train departing from it towards A, then the Section Controller game will never know about it, because A-B & B-C sections are separate XML files. This will also mean that the game is not “real” as in real-life. This implication can be left as-is for now. Future versions of the game will fix this.
 
 ### Trains XML
-The `<trains>` tag in the section XML we saw before only lists those trains that pass through the section. However, not all trains stop at all stations within the section. Thus, we must also have an XML that lists which trains stop at what stations on the section.
+The `<trains>` tag in the section XML we saw before only lists those trains that pass through the section. However, it does not list which stations within a section the train stops at, as well as the arrival & departure timings for each stop. Thus, we must also have an XML that lists which trains stop at what stations on the section.
 
 This XML is present in a separate file, whose name is the train number for that train. The XML structure is:
 ```xml
