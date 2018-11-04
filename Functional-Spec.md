@@ -62,6 +62,7 @@ The game area is where the user can play the game. This screen appears after the
     1. The stations will be drawn on the section proportional to the real-life distances from the home station.
     2. The stations at the end of each section are called “section entry stations”.
     3. On loading the game, the trains running for the next one hour are loaded, and the trains are rendered onto this line based on the distances they would have travelled at that time from the home station.
+    4. Every hour, new trains must be loaded into the game.
 4. Each section has a “home” station which is where the section controller sits. The section starts from the home station and continues until it reaches another station where another section controller sits.
 5. Each section controller has under his control, only that portion of the route that starts from his home station to just before the next home station, but not the next home station. This has two implications;
     1. The section controller can control his home station, all stations on the section but not the next home station, and all tracks in his home station, as well as at each station on the section, but not the tracks at the next home station.
