@@ -72,7 +72,11 @@ This XML is present in a separate file, whose name is the train number for that 
 
 The `<train>` tag has a `number` and a `name` attribute, which store the train's number & name respectively. Because a train can stop at multiple stations, each `<train>` tag also has a set of `<stop>` tags,  which decide which of the stations under the section the train stops at.
 
-Each `<stop>` tag has a `code` & `name` attribute, which specify the station code & name respectively. These must match the station information in the corresponding section file. The `<stop>` tag also has a `arrival-time` & `departure-time` attribute, which show the times the train arrives & departs in 24-hour format.
+Each `<stop>` tag has a `code` & `name` attribute, which specify the station code & name respectively. The `<stop>` tag also has a `arrival-time` & `departure-time` attribute, which show the times the train arrives & departs in 24-hour format.
+
+Some constraints in the trains XML file:
+1. The station `code` & `name` attributes must match with the values in a corresponding section XML.
+1. There can only be one `<stop>` tag for a specific station in a given train's XML.
 
 Note that this file will not be section-specific. It will contain all the stops for this train across all sections - even if those sections do not yet have their own XML. Thus, when the game loads, it can determine which trains are to be loaded from the section XML, and then query the train XML for the timings at each station on the section.
 
