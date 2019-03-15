@@ -74,6 +74,8 @@ The `<train>` tag has a `number` and a `name` attribute, which store the train's
 
 Each `<stop>` tag has a `code` & `name` attribute, which specify the station code & name respectively. The `<stop>` tag also has a `arrival-time` & `departure-time` attribute, which show the times the train arrives & departs in 24-hour format.
 
+Note that Indian Railways does not publish arrival times for small stations. Thus, the `arrival-time` attribute is optional - only `departure-time` is guaranteed to exist for every station.
+
 Some constraints in the trains XML file:
 1. The station `code` & `name` attributes must match with the values in a corresponding section XML.
 1. There can only be one `<stop>` tag for a specific station in a given train's XML.
