@@ -17,36 +17,27 @@ The objectives of this game are:
 # Scores
 All players need to have a username, so that scores can be matched against players.
 
-_Scores?_ Oh yes, scores. The user shall be given 100 points when he first creates his username. The score will decrease/increase depending upon whether the train arrives late/early.
+_Scores?_ Oh yes, scores. The user shall be given 100 points when he first creates his username. The score will decrease/increase depending upon whether the train arrives late/early at _every_ station on the section.
 
 ## When does the score decrease?
-The following actions decrease his score.
+At every station on the section, if the train arrives later than it should have, then the score decreases.
 
-### Train with its destination outside the section
-1. A train has its origin on the section. It leaves the origin early/on-time but leaves the section late.
-2. Having entered the section early/on-time, a train leaves the section late.
-3. Having entered the section late, a train is further delayed in the section and leaves the section much later than it should have.
-
-### Train with its destination in the section
-1. A train has its origin and destination on the section. It leaves the origin station early/on-time but reaches its destination station late.
-2. Having entered the section early/on-time, a train reaches its destination late.
-3. Having entered the section late, a train is further delayed in the section and reaches its destination much later than it should have.
-> Note that the user is not penalized for the train entering the section late. The user is only penalized for making the train more late. This also means that if the train leaves the section with the same time lag as it had when entering the section, then the user is not penalized at all. In such a case, the train is considered ‘on-time’.
+> Note that the user is not penalized for the train entering the section late. The user is only penalized for making the train more late. This also means that if the train arrives at a station with the same time lag as it had when entering the section, then the user is not penalized at all. In such a case, the train is considered ‘on-time’.
 
 ## When does the score increase?
-The following actions increase his score.
-
-### Train with its destination outside the section
-1. A train has its origin on the section. It leaves the origin on-time/late but leaves the section early/on-time.
-2. Having entered the section late, a train leaves the section early/on-time.
-3. Having entered the section early/on-time, a train is able to further decrease its time lag in the section and leaves the section much earlier than it should have.
-
-### Train with its destination in the section
-1. A train has its origin and destination on the section. It leaves the origin station on-time/late and reaches its destination station early/on-time.
-2. Having entered the section late, a train reaches its destination early/on-time.
-3. Having entered the section late, a train gains time in the section and reaches its destination much earlier than it would have.
+At every station on the section, if the train arrives earlier than it should have, then the score increases.
 
 The points decreased/increased are proportionate to the number of minutes the train was made late/early. For every minute that the train was made late, 10 points are to be deducted. For every minute that the train was made early, 10 points are to be added.
+
+## Example of score calculation
+Consider a train that entered the section on time. It has 2 stops on the section, after which it will leave the section. At the first stop, the train is late by 5 minutes, but at the next stop, it is early by 5 minutes. Consider that the user's score when the train entered the section is 100. In that case, the score will reduce by 50 points at the first stop, but increase by 50 points at the second stop. Thus when the train leaves the section, the user's score will be 100.
+
+You may argue that the train driver reached early by 10 minutes at the final stop (5 minutes gained over the delay at the first stop, and then 5 more minutes gained over the scheduled arrival time) - thus you might argue that the final score should be 150 (50 points lost at the first stop, 100 points gained at the second stop). But that is not how we calculate scores - we only compare against the scheduled arrival time at each stop, not against the expected arrival time based on the gain/delay at the previous stop. This has an advantage - even though the section controller put effort to bring the machine early at the final stop, the train did arrive late at its previous stop. Thus, the penalization for arriving late is "recorded" into the score. If the section controller wants higher scores, he must avoid trains being late at all stops; he can't make a train arrive late at one stop, and then try to gain more points at some other stop by arriving early.
+
+## Another example of score calculation
+Consider a train that entered the section late by 15 minutes. It has 2 stops on the section, after which it will leave the section. At the first stop, the train is late by 20 minutes, but at the next stop, it is early by 5 minutes. Consider that the user's score when the train entered the section is 100. In that case, the score will reduce by 50 points at the first stop, but increase by 200 points at the second stop. Thus when the train leaves the section, the user's score will be 250.
+
+Why is this so? Because it is not the section controller's fault that the train entered the section late. It is the fault of the previous section controller. Thus, for score calculation, the comparison is done against the scheduled arrival time + delay when entering the section. Using this calculation, the train is considered late only by 5 minutes at the first stop, and is considered early by 20 minutes at the second stop.
 
 # Game play
 As soon as the user logs in, he can go to two areas: game area, or administration area. The game area is where the game is played, the administration area is where the administrative aspects of the game are handled.
