@@ -88,7 +88,7 @@ The game area is where the user can play the game. This screen appears after the
     4. All of the above rules apply whether a train is early/on-time/late. There are no exceptions.
 18. When a train has an unscheduled stop at a station, it can stop on any track in the station.
 19. When a train has a scheduled stop at a station, it must stop only on tracks with platforms. Stopping on a non-platform track will reduce the user’s score by 10 points. This is to ensure passengers aren’t inconvenienced.
-20. When one of these stoppages is the final stoppage for the train, then the game engine must ensure that the train remains on the platform for 5min, after which the game engine can remove the train & free the platform.
+20. When one of these stoppages is the final destination for the train, then the game engine must ensure that the train remains on the platform for 5min, after which the game engine can remove the train & free the platform.
 21. A train can depart from the scheduled stop only at the scheduled departure time. Thus, if a train is early, it should wait until the scheduled departure time to depart. This is because passengers plan their arrival at the station based on the scheduled departure time.
 22. A train must stop for the duration of the scheduled stop. The “duration” is defined as the time difference between the scheduled departure & arrival times for the train at that station. This has two scenarios:
     1. If a train arrives late, but before the scheduled departure, it must stay for the duration even if that means it will stay beyond the scheduled departure time. This is to avoid inconvenience to passengers in situations where a train arrives 1 minute before its scheduled departure time.
