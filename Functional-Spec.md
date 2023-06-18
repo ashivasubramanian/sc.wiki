@@ -88,11 +88,12 @@ The game area is where the user can play the game. This screen appears after the
     4. All of the above rules apply whether a train is early/on-time/late. There are no exceptions.
 18. When a train has an unscheduled stop at a station, it can stop on any track in the station.
 19. When a train has a scheduled stop at a station, it must stop only on tracks with platforms. Stopping on a non-platform track will reduce the user’s score by 10 points. This is to ensure passengers aren’t inconvenienced.
-20. A train can depart from the scheduled stop only at the scheduled departure time. Thus, if a train is early, it should wait until the scheduled departure time to depart. This is because passengers plan their arrival at the station based on the scheduled departure time.
-21. A train must stop for the duration of the scheduled stop. The “duration” is defined as the time difference between the scheduled departure & arrival times for the train at that station. This has two scenarios:
+20. When one of these stoppages is the final stoppage for the train, then the game engine must ensure that the train remains on the platform for 5min, after which the game engine can remove the train & free the platform.
+21. A train can depart from the scheduled stop only at the scheduled departure time. Thus, if a train is early, it should wait until the scheduled departure time to depart. This is because passengers plan their arrival at the station based on the scheduled departure time.
+22. A train must stop for the duration of the scheduled stop. The “duration” is defined as the time difference between the scheduled departure & arrival times for the train at that station. This has two scenarios:
     1. If a train arrives late, but before the scheduled departure, it must stay for the duration even if that means it will stay beyond the scheduled departure time. This is to avoid inconvenience to passengers in situations where a train arrives 1 minute before its scheduled departure time.
     2. If a train arrives beyond its scheduled departure time, then it must wait at the station for the scheduled duration.
-22. Thus, from all the above scenarios, it’s hopefully clear that a late train can cover up its lag only in the area of the section in between scheduled stops. The more a train lags, the more it will find it difficult to cover up the lag, especially in the face of trains going in opposite directions or having more stops. Efficient handling of conflicting trains in these areas is the only way to ensure a good score.
+23. Thus, from all the above scenarios, it’s hopefully clear that a late train can cover up its lag only in the area of the section in between scheduled stops. The more a train lags, the more it will find it difficult to cover up the lag, especially in the face of trains going in opposite directions or having more stops. Efficient handling of conflicting trains in these areas is the only way to ensure a good score.
 
 ## Administration area
 In the administration area, the user can do administrative tasks. These are:
