@@ -11,7 +11,7 @@ Because when I started the project, Swing was the only one available. JavaFX is 
 Because one of the goals as per the Functional Spec is ease of installation & distribution, we run up against the problem of distribution & capturing the administration area changes.
 
 ## Distribution challenges
-Currently, the thinking is to distribute the app as a JAR with manifest. jlink as an option needs to be explored.
+Currently, the thinking is to distribute the app as a jlink image.
 
 ## Administration area challenges
 In order for the game to be widely usable with the least amount of installation required, we can use XML files (which are human-readable as well as computer-processable) which we bundle along with the game. This section describes what files will exist & how each file’s XML structure is.
@@ -39,12 +39,12 @@ Each `<station>` tag contains a `code` attribute (which is the station code), a 
 
 The Section Controller game will understand that the section controller’s control starts at the home station and proceeds in ascending order of the `distance-from-home` attribute with the exception of the last station, i.e. the station with the maximum value of `distance-from-home`.
 
-The name of each section XML file is the name of the first station followed by a hyphen followed by the name of the last station. Here, first station should not be the first `<station>` tag immediately below `<section>`, but the home station’s `<station>` tag. Similarly, the last station should not be the last station tag, but the station with the maximum `distance-from-home` value.
+The name of each section XML file is the name of the first station followed by a hyphen followed by the name of the last station. Here, first station should not be the first `<station>` tag immediately below `<section>`, but the home station’s `<station>` tag. Similarly, the last station should not be the last `station` tag, but the station with the maximum `distance-from-home` value.
 
 Some constraints in the section file:
 1. Because a section must contain atleast two stations, the `<section>` tag cannot be empty, nor can it contain only 1 `<station>` tag,
 1. In a `<station>` tag, the `no-of-platforms` attribute value must be less than or equal to the `no-of-tracks` attribute value,
-1. The `distance-from-home` attribute of the home station specified in the section tag must be zero.
+1. The `distance-from-home` attribute of the home station specified in the `section` tag must be zero.
 
 For all the trains that will pass through the given section, the `<section>` tag contains multiple `<train>` tags, inside the `<trains>` tag.
 
@@ -83,7 +83,7 @@ Some constraints in the trains XML file:
 Note that this file will not be section-specific. It will contain all the stops for this train across all sections - even if those sections do not yet have their own XML. Thus, when the game loads, it can determine which trains are to be loaded from the section XML, and then query the train XML for the timings at each station on the section.
 
 ### Users XML
-Because the game also needs to store usernames & their associated scores, we need another XML to capture this information. However, unlike the other XMLs which are distributed along with the app, this XML is created on the user's machine, preferably in the the user's home_folder/.section_controller. The game will use this XML to display the list of usernames when logging in, and to capture the user's score.
+Because the game also needs to store usernames & their associated scores, we need another XML to capture this information. However, unlike the other XMLs which are distributed along with the app, this XML is created on the user's machine, preferably in the user's `<<home_folder>>/.section_controller`. The game will use this XML to display the list of usernames when logging in, and to capture the user's score.
 
 The structure of the user XML is as follows;
 ```xml
