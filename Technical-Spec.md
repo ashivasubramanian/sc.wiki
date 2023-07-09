@@ -93,3 +93,25 @@ The structure of the user XML is as follows;
 ```
 
 The file starts with a `<users>` tag which contains multiple `<user>` tags. Each `<user>` tag represents a username. Each `<user>` tag has a `name` attribute which contains the username, and a `score` attribute which contains the user's score.
+
+# Architecture
+This section describes the architecture of the application.
+
+## Signalling
+Each station has multiple tracks, and those tracks have 2 signals on either side, for each direction respectively. So a train travelling will need to know which track it's going to enter the station at, and the aspect of the signal at the end of that track. We achieve this through this design:
+
+Each station is represented by the `Station` type. This type will have a `List` of `Track` instances, with each `Track` having two signals. The aspects of these signals are represented using `SignalAspect` enum.
+
+A train travelling through the section will always be monitoring the track assigned for it in the upcoming station, and the aspect of the signal on that track. Thus, both tracks & signal aspects are `Observable`s, and the train will register as an `Observer` for both of these. Once the train crosses the station, it will deregister as an `Observer` of both, and register as an `Observer` for the next station's track & signal aspects.
+
+Why should the train register as an `Observer` for the track also? Because the train needs to know which signal it needs to monitor, and that signal will vary based on the track the section controller allocates for it. The section controller may change the track for the train at any time before the train actually enters the station - so the train needs to monitor which track is assigned for it, and in case of a change, the train needs to deregister for the older signal and register as an `Observer` for the newer signal.
+
+When the aspect is green, the train will continue at MPS. When the aspect is amber, the train will drop to half-MPS, but continue without stopping. When the aspect is red, the train will begin its process to stop through these stages:
+1. At 2km or immediately after coming within 2km from the upcoming station, the train will drop to half-MPS.
+1. At 1km or immediately after coming within 1km from the upcoming station, the train will further drop to half of half-MPS.
+1. At 300m or immediately after coming within 300m from the upcoming station, the train will further drop to a speed of 5kmph.
+1. At 30m or immediately after coming with 30m from the upcoming station, the train will come to a stop.
+> At any point in the above stopping sequence, if the signal changes to amber or green, the train will go back to half-MPS or MPS, respectively.
+1. If after coming to a complete stop, when the signal changes to green or amber, the train will proceed at MPS or half-MPS, respectively.
+
+What happens if after the signal, the point is not set correctly for the train to continue on? Currently, we don't have the concept of accidents, so we won't treat this as an error - the train will simply continue.
