@@ -106,12 +106,14 @@ A train travelling through the section will always be monitoring the track assig
 
 Why should the train register as an `Observer` for the track also? Because the train needs to know which signal it needs to monitor, and that signal will vary based on the track the section controller allocates for it. The section controller may change the track for the train at any time before the train actually enters the station - so the train needs to monitor which track is assigned for it, and in case of a change, the train needs to deregister for the older signal and register as an `Observer` for the newer signal.
 
-When the aspect is green, the train will continue at MPS. When the aspect is amber, the train will drop to half-MPS, but continue without stopping. When the aspect is red, the train will begin its process to stop through these stages:
+When the aspect is green, the train will continue at MPS.
+When the aspect is amber, the train will drop to half-MPS, and continue without stopping. Note that the train will drop to half-MPS only at 300m or immediately after coming within 300m from the upcoming station.
+When the aspect is red, the train will begin its process to stop through these stages:
 1. At 2km or immediately after coming within 2km from the upcoming station, the train will drop to half-MPS.
 1. At 1km or immediately after coming within 1km from the upcoming station, the train will further drop to half of half-MPS.
 1. At 300m or immediately after coming within 300m from the upcoming station, the train will further drop to a speed of 5kmph.
 1. At 30m or immediately after coming with 30m from the upcoming station, the train will come to a stop.
 > At any point in the above stopping sequence, if the signal changes to amber or green, the train will go back to half-MPS or MPS, respectively.
-1. If after coming to a complete stop, when the signal changes to green or amber, the train will proceed at MPS or half-MPS, respectively.
+If after coming to a complete stop, when the signal changes to green or amber, the train will proceed at MPS or half-MPS, respectively.
 
 What happens if after the signal, the point is not set correctly for the train to continue on? Currently, we don't have the concept of accidents, so we won't treat this as an error - the train will simply continue.
