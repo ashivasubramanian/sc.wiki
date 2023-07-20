@@ -53,6 +53,7 @@ The game area is where the user can play the game. This screen appears after the
     1. The stations will be drawn on the section proportional to the real-life distances from the home station.
     2. The stations at the end of each section are called “section entry stations”.
 4. On loading the game, the trains running for the next one hour are loaded, and they are rendered onto this line based on the distance they would have travelled at that time from the previous stop.
+    1. This means the trains may be directed on the same track against each other, resulting in a possible accident. This is currently ok, as we don't have the concept of "accidents" yet in the game.
     1. The trains are rendered as red vertical lines of a small size drawn on the black section line.
     1. The position of these red lines are updated periodically based on the progress made by trains. Currently, it is suggested that the train positions be updated every 2s.
     1. Every hour, new trains must be loaded into the game.
