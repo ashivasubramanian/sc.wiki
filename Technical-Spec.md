@@ -96,6 +96,18 @@ The file starts with a `<users>` tag which contains multiple `<user>` tags. Each
 # Architecture
 This section describes the architecture of the application.
 
+## Game engine & consumers of the engine
+
+## Stations vs stops
+
+
+## Distance calculation
+When trains move over the section, their distance is calculated at periodic intervals by the game engine, and the `Train` instance is updated by the game engine. Since the train can move over the section in either direction, it follows that a train moving over the section in the direction away from the home station will increase in distance from zero, while a train moving over the section in the direction towards home station will decrease in distance towards zero.
+
+The `Train` instance will have a `distanceFromHome` attribute. Whether the train is moving towards or away from home, the game engine needs to update the current position of the train as the distance from home only. This leads to the following complexity:
+1. When travelling away from home, the game engine needs to calculate the time difference in seconds between current time and the time of departure from last departed station. The game engine should multiply this time difference by the speed the train should be at in order to reach the next stop on time. This will give the distance, which should be written into `distanceFromHome`.
+2. When travelling towards home, the game engine needs to calculate the time difference in seconds between current time and the time of departure from last departed station. The game engine should multiply this time difference by the speed the train should be at in order to reach the next stop on time. This will give a distance, which the game engine should subtract from the total distance of the section. The resulting value is the actual distance, which should be written into `distanceFromHome`.
+
 ## Signalling
 Each station has multiple tracks, and those tracks have 2 signals on either side, for each direction respectively. So a train travelling will need to know which track it's going to enter the station at, and the aspect of the signal at the end of that track. We achieve this through this design:
 
