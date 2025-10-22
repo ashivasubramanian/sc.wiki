@@ -7,6 +7,9 @@ Thus, the tech stack is limited to Java. Where possible, I use external librarie
 ## Why Swing? Why not JavaFX?
 Because when I started the project, Swing was the only one available. JavaFX is newer, but I haven't learnt it yet. Since this project is for me to learn, I'll switch to JavaFX when I learn it :)
 
+## Why not web?
+When I began this project, the web was just 1 chapter in school among many desktop chapters :) So I thought I can create this project to learn desktop programming. But over the years, as the web grew, I did think I should migrate this to web, but later decided against it as I could still focus on learning threading & concurrency aspects. So for now, it will be desktop, and if I have time, I will migrate to web once basic gameplay is completed.
+
 # Ease of installation aspects
 Because one of the goals as per the Functional Spec is ease of installation & distribution, we run up against the problem of distribution & capturing the administration area changes.
 
