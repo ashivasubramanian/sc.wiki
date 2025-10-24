@@ -104,6 +104,11 @@ This section describes the architecture of the application.
 ## Stations vs stops
 
 
+## Train direction
+When trains move over the section, their direction is set when the train is first introduced. The direction is one of `TrainDirection` enum values - `TOWARDS_HOME` or `AWAY_FROM_HOME`. As already mentioned in [[Functional Spec]], the home station is on the left of the screen. So trains moving away from the home station towards the right side of the screen are marked as `AWAY_FROM_HOME`, while trains moving from the right of the screen towards the home station on the left are marked as `TOWARDS_HOME`.
+
+While this appears simple, be aware of one complexity that happens for trains beyond the section. Consider this example: let's say a train entered the section from the right, moved towards home, and then exited. Its direction will be `TOWARDS_HOME` throughout, but once it leaves the section, as it is travelling away from home, it will cause confusion when we refer to the direction as `TOWARDS_HOME`, as it is now travelling away from home. This is fine, as otherwise, changing the direction at that point will cause confusion. So to avoid confusion, it's better to think of the direction being determined purely by the direction of travel within the section.
+
 ## Distance calculation
 When trains move over the section, their distance is calculated at periodic intervals by the game engine, and the `Train` instance is updated by the game engine. Since the train can move over the section in either direction, it follows that a train moving over the section in the direction away from the home station will increase in distance from zero, while a train moving over the section in the direction towards home station will decrease in distance towards zero.
 
