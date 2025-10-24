@@ -119,10 +119,10 @@ The `Train` instance will have a `distanceFromHome` attribute. Whether the train
 The implications are:
 1. The train's `distanceFromHome` will be negative if:
     1. the train is travelling in the away from home direction, but it has not yet entered the section.
-    1. the train is travelling in the towards home direction, and it has crossed home.
+    1. the train is travelling in the towards home direction, and it has exited the section.
 2. The train's `distanceFromHome` will be greater than the maximum distance of the section if
     1. the train is travelling in the away from home direction, and it has exited the section.
-    1. the train is travelling in the towards home direction, and it has crossed home.
+    1. the train is travelling in the towards home direction, but it has not yet entered the section.
 
 ## Signalling
 Each station has multiple tracks, and those tracks have 2 signals on either side, for each direction respectively. So a train travelling will need to know which track it's going to enter the station at, and the aspect of the signal at the end of that track. We achieve this through this design:
