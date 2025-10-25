@@ -100,6 +100,9 @@ The file starts with a `<users>` tag which contains multiple `<user>` tags. Each
 This section describes the architecture of the application.
 
 ## Game engine & consumers of the engine
+The game will be majorly separated into two components: the game engine and the consumers of the game engine. In our Swing app, the UI is the consumer.
+
+Initially, the UI will get the user details, and then trigger the game engine to start. After that, the two components work independent of each other. The game engine will create the required threads and then publish the state of each train every 2 seconds. The UI will simply fetch the game engine state periodically and then update the UI accordingly.
 
 ## Stations vs stops
 
