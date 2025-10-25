@@ -104,9 +104,6 @@ The game will be majorly separated into two components: the game engine and the 
 
 Initially, the UI will get the user details, and then trigger the game engine to start. After that, the two components work independent of each other. The game engine will create the required threads and then publish the state of each train every 2 seconds. The UI will simply fetch the game engine state periodically and then update the UI accordingly.
 
-## Stations vs stops
-
-
 ## Train direction
 When trains move over the section, their direction is set when the train is first introduced. The direction is one of `TrainDirection` enum values - `TOWARDS_HOME` or `AWAY_FROM_HOME`. As already mentioned in [[Functional Spec]], the home station is on the left of the screen. So trains moving away from the home station towards the right side of the screen are marked as `AWAY_FROM_HOME`, while trains moving from the right of the screen towards the home station on the left are marked as `TOWARDS_HOME`.
 
@@ -126,6 +123,17 @@ The implications are:
 2. The train's `distanceFromHome` will be greater than the maximum distance of the section if
     1. the train is travelling in the away from home direction, and it has exited the section.
     1. the train is travelling in the towards home direction, but it has not yet entered the section.
+
+## Timetable
+Every train has a timetable. The timetable is a mapping of all stations on the section to its arrival and departure times. Note that if a train doesn't stop at a station, the timetable will still have a record for that station, but with no time values.
+
+For trains that start within the section, the timetable will only have those stations from which the train starts. For trains that end within the section, the timetable will only have those stations upto which the train ends.
+
+The timetable will also have methods for determining section entry time and section exit time.
+1. For any train, the section entry time is the time of arrival at the first station on the section.
+1. For any train, the section exit time is the time of departure at the last station of the section.
+1. For a train starting within the section, the section entry time is the (time of departure minus 2 minutes) at the starting station.
+1. For a train ending within the section, the section exit time is the (time of arrival plus 2 minutes) at the terminating station.
 
 ## Signalling
 Each station has multiple tracks, and those tracks have 2 signals on either side, for each direction respectively. So a train travelling will need to know which track it's going to enter the station at, and the aspect of the signal at the end of that track. We achieve this through this design:
